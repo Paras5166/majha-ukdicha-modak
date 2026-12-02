@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Devyani</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg1:#fff8fa; --bg2:#fdeef4; --card:#ffffffb8; --ink:#8a5a6b; --soft:#b98aa0; --accent:#f4a3bb; --accent2:#ffd9e5;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg1:#2a1a21; --bg2:#3a2330; --card:#46293acc; --ink:#ffe6ee; --soft:#e7b3c5; --accent:#ff9fbd; --accent2:#7a3f55; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg1:#2a1a21; --bg2:#3a2330; --card:#46293acc; --ink:#ffe6ee; --soft:#e7b3c5; --accent:#ff9fbd; --accent2:#7a3f55; color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 15% 10%,#ffe0ec80,transparent 45%),radial-gradient(circle at 85% 90%,#e9dcff66,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;color:var(--accent2);opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+main{position:relative;max-width:560px;margin:0 auto;padding:48px 22px 64px;text-align:center}
+h1{font-family:'Dancing Script',cursive;font-weight:600;font-size:3rem;margin:8px 0 6px;color:var(--accent)}
+.sub{color:var(--soft);margin:0 0 28px}
+.envelope{font-size:4.5rem;cursor:pointer;background:none;border:0;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hint{color:var(--soft);font-size:.9rem;margin-top:4px}
+.letter{display:none;background:var(--card);backdrop-filter:blur(6px);border-radius:34px;padding:34px 26px;
+  box-shadow:0 14px 50px #f4a3bb26;text-align:left;line-height:1.85;animation:pop .8s ease both}
+.letter.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.letter p{margin:0 0 16px}
+.sign{font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--accent);text-align:right;margin:8px 0 0}
+.cards{display:none;gap:12px;margin-top:22px;grid-template-columns:1fr}
+.cards.show{display:grid;animation:pop 1s .4s ease both}
+.cards div{background:var(--card);border-radius:26px;padding:18px 20px;text-align:left;box-shadow:0 8px 28px #f4a3bb1f}
+.cards b{color:var(--accent)}
+.end{display:none;margin-top:28px;color:var(--soft)}
+.end.show{display:block;animation:pop 1s .8s ease both}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <h1>For Devyani</h1>
+  <p class="sub">a little something, softly made, just for you ♡</p>
+
+  <button class="envelope" id="env" aria-label="Open the letter">💌</button>
+  <div class="hint" id="hint">tap to open</div>
+
+  <section class="letter" id="letter">
+    <p>Hi Devyani,</p>
+    <p>I made this little corner of the internet just for you, because some things feel too special to squeeze into a text.</p>
+    <p>You make ordinary days feel lighter. Talking to you is one of my favourite parts of the day, and I notice the little things about you more than you probably realise.</p>
+    <p>I love our reels. You send me one, I send you one back, and somehow that tiny little thing turns into one of the happiest parts of my day. I smile every time I see your name pop up.</p>
+    <p>And I still smile thinking about the jhumka reel I sent, when I asked when we should go to buy a pair for you, and you happily said yes. That tiny reply made my whole day. 🌸</p>
+    <p>Then there was your reel about finding a peaceful place and just sitting there for hours, talking. Honestly? I’d love that. So, <i>madam ji</i>… shall we go? You keep talking, and I’ll happily sit and listen. 😉</p>
+    <p>Take a deep breath, there’s nothing you have to answer here. I just wanted you to know, gently, that you matter to me, and I really do mean it.</p>
+    <p>And you’ll always be my <i>majha ukadicha modak</i>. 🤍</p>
+    <div class="sign">— Paras</div>
+  </section>
+
+  <section class="cards" id="cards">
+    <div><b>✿ Your smile</b><br>It has a way of making everything feel okay.</div>
+    <div><b>✿ Your energy</b><br>The way you care about what you care about is so admirable.</div>
+    <div><b>✿ Our reels</b><br>You send one, I send one back, and the day gets a little brighter.</div>
+    <div><b>✿ Jhumka plans</b><br>One tiny reply, and I’m still smiling about it.</div>
+    <div><b>✿ Madam ji</b><br>A quiet place, hours of talking, and me listening to every word.</div>
+    <div><b>✿ Your company</b><br>Time with you always feels too short.</div>
+  </section>
+
+  <p class="end" id="end">No rush. No pressure.<br>Take all the time you need. I’ll be right here, either way. 🌸</p>
+</main>
+<script>
+(function(){
+  var h=document.getElementById('hearts'),sy=['♡','♥','✿','❀'];
+  for(var i=0;i<16;i++){
+    var s=document.createElement('span');
+    s.textContent=sy[i%sy.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(12+Math.random()*18)+'px';
+    s.style.animationDuration=(18+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*15)+'s';
+    h.appendChild(s);
+  }
+  document.getElementById('env').addEventListener('click',function(){
+    this.style.display='none';
+    document.getElementById('hint').style.display='none';
+    ['letter','cards','end'].forEach(function(id){document.getElementById(id).classList.add('show')});
+  });
+})();
+</script>
+</body>
+</html>
